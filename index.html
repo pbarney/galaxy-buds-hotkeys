@@ -1,58 +1,745 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Galaxy Buds Hotkey Generator</title>
-<style>
-:root { color-scheme: light dark; --accent:#2368b5; --border:light-dark(#ccd4df,#414b59); --panel:light-dark(#fff,#20252d); --bg:light-dark(#f3f6fa,#15191f); --muted:light-dark(#536174,#aab6c7); }
-* { box-sizing:border-box; } body { margin:0; background:var(--bg); font:16px/1.55 system-ui,sans-serif; } main { max-width:900px; margin:auto; padding:32px 20px; } h1 { font-size:clamp(1.65rem,4vw,2.3rem); line-height:1.15; margin:0 0 12px; } h2 { font-size:1.15rem; margin:0 0 12px; } p { margin:0 0 12px; } a { color:light-dark(#185ca6,#8dbfff); } .muted,small { color:var(--muted); } section { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:20px; margin:18px 0; } label { display:block; font-weight:600; } input,select,button,textarea { font:inherit; color:inherit; border:1px solid var(--border); border-radius:7px; background:var(--panel); padding:8px 11px; } input[type=text],textarea,select { width:100%; min-width:0; } button { cursor:pointer; } button:hover:not(:disabled) { border-color:var(--accent); } button:disabled { opacity:.5; cursor:not-allowed; } button.primary { background:#2368b5; color:white; border-color:#2368b5; font-weight:600; } :focus-visible { outline:3px solid #5598e5; outline-offset:2px; } .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; } .assignment { display:grid; grid-template-columns:minmax(220px,1fr) minmax(220px,1fr) auto; gap:10px; align-items:end; border-bottom:1px solid var(--border); padding:12px 0; } .assignment:first-child { padding-top:0; } .assignment label { font-size:.85rem; } .shortcut { display:flex; gap:6px; } .shortcut button { flex:1; text-align:left; min-width:0; } .recording { outline:2px solid #5598e5; } .remove { align-self:end; } .editors { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:8px; align-items:center; } .editors label { display:flex; gap:4px; align-items:center; } .editors select { width:auto; flex:1; } textarea { font:13px/1.55 ui-monospace,Consolas,monospace; resize:vertical; min-height:230px; white-space:pre; } .error { color:light-dark(#a82121,#ffaaaa); } #status { min-height:1.5em; margin-top:8px; } details { margin-top:12px; } summary { cursor:pointer; } footer { font-size:.85rem; color:var(--muted); } @media(max-width:650px) { .assignment { grid-template-columns:1fr auto; } .assignment .action { grid-column:1/-1; } section { padding:15px; } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galaxy Buds Hotkey Generator</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --accent: #2368b5;
+      --border: light-dark(#ccd4df,#414b59);
+      --panel: light-dark(#fff,#20252d);
+      --bg: light-dark(#f3f6fa,#15191f);
+      --muted: light-dark(#536174,#aab6c7);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      font: 16px/1.55 system-ui,sans-serif;
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 32px 20px;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem,4vw,2.3rem);
+      line-height: 1.15;
+      margin: 0 0 12px;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin: 0 0 12px;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    a {
+      color: light-dark(#185ca6,#8dbfff);
+    }
+
+    .muted,small {
+      color: var(--muted);
+    }
+
+    section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 18px 0;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+    }
+
+    input,select,button,textarea {
+      font: inherit;
+      color: inherit;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--panel);
+      padding: 8px 11px;
+    }
+
+    input[type=text],textarea,select {
+      width: 100%;
+      min-width: 0;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button: hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    button: disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    button.primary {
+      background: #2368b5;
+      color: white;
+      border-color: #2368b5;
+      font-weight: 600;
+    }
+
+    :focus-visible {
+      outline: 3px solid #5598e5;
+      outline-offset: 2px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .assignment {
+      display: grid;
+      grid-template-columns: minmax(220px,1fr) minmax(220px,1fr) auto;
+      gap: 10px;
+      align-items: end;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .assignment:first-child {
+      padding-top: 0;
+    }
+
+    .assignment label {
+      font-size: .85rem;
+    }
+
+    .shortcut {
+      display: flex;
+      gap: 6px;
+    }
+
+    .shortcut button {
+      flex: 1;
+      text-align: left;
+      min-width: 0;
+    }
+
+    .recording {
+      outline: 2px solid #5598e5;
+    }
+
+    .remove {
+      align-self: end;
+    }
+
+    .editors {
+      grid-column: 1/-1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .editors label {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .editors select {
+      width: auto;
+      flex: 1;
+    }
+
+    textarea {
+      font: 13px/1.55 ui-monospace,Consolas,monospace;
+      resize: vertical;
+      min-height: 230px;
+      white-space: pre;
+    }
+
+    .error {
+      color: light-dark(#a82121,#ffaaaa);
+    }
+
+    #status {
+      min-height: 1.5em;
+      margin-top: 8px;
+    }
+
+    details {
+      margin-top: 12px;
+    }
+
+    summary {
+      cursor: pointer;
+    }
+
+    footer {
+      font-size: .85rem;
+      color: var(--muted);
+    }
+
+    @media(max-width:650px) {
+      .assignment {
+        grid-template-columns: 1fr auto;
+      }
+      .assignment .action {
+        grid-column: 1/-1;
+      }
+      section {
+        padding: 15px;
+      }
+    }
+  </style>
 </head>
-<body><main>
-<header><h1>Galaxy Buds Hotkey Generator</h1><p>Create global keyboard shortcuts for <a href="https://github.com/timschneeb/GalaxyBudsClient">Galaxy Buds Client</a> (Galaxy Buds Manager) on Windows, without writing AutoHotkey code.</p><p class="muted">A workaround for <a href="https://github.com/timschneeb/GalaxyBudsClient/issues/523">hotkey registration issue #523</a>. No uploads, accounts or external scripts.</p></header>
-<section><h2>1. Set up AutoHotkey and Galaxy Buds Client</h2><p>Install <a href="https://www.autohotkey.com/">AutoHotkey v2</a> and keep Galaxy Buds Client running in the system tray. Remove any matching built-in hotkeys if they are registered.</p><label for="exe">Path to Galaxy Buds Client executable</label><input id="exe" type="text" spellcheck="false" placeholder="C:\Program Files\Galaxy Buds Client\Galaxy Buds Client.exe"><small>Use the actual full path to your installed or portable EXE. In Windows Explorer, Shift + right-click the EXE and choose “Copy as path”, then paste it here. The page cannot detect installed programs.</small></section>
-<section><h2>2. Choose your shortcuts</h2><p>Choose an action, then click the shortcut button and press your desired key combination. Use “Choose keys” if your browser or Windows intercepts it.</p><div id="assignments"></div><p class="row" style="margin-top:14px"><button id="add" type="button">+ Add shortcut</button></p><div id="validation" role="status" class="error"></div></section>
-<section><h2>3. Save and run your script</h2><p>Download the generated <code>.ahk</code> file and double-click it. A tray icon indicates that AutoHotkey is running. To update your shortcuts, generate a new script and replace the old one.</p><div class="row"><button class="primary" id="download" type="button">Download AHK script</button><button id="copy" type="button">Copy script</button></div><div id="status" role="status" class="muted"></div><label for="output">Script preview</label><textarea id="output" readonly spellcheck="false" rows="12"></textarea><details><summary>Start automatically with Windows</summary><p>Press Win + R, enter <code>shell:startup</code> and press Enter. Place a shortcut to your saved AHK script in that folder.</p></details><details><summary>Troubleshooting</summary><p>Check the executable path, keep Galaxy Buds Client running, and try another shortcut if Windows or another program reserves it. Some actions depend on your earbuds model. If the script runs but the action fails, test the CLI directly from Command Prompt using your executable path followed by <code>action -e Connect</code>.</p></details></section>
-<footer>Independent utility, not affiliated with Samsung or the Galaxy Buds Client project. Action names: <a href="https://github.com/timschneeb/GalaxyBudsClient/blob/master/GalaxyBudsClient/Model/Events.cs">source code</a>. Script syntax: <a href="https://www.autohotkey.com/docs/v2/Hotkeys.htm">AutoHotkey v2 documentation</a>.</footer>
-</main>
-<script>
-'use strict';
-const actions = [
- ['Connect','Connect to device'], ['TogglePlayPause','Play / pause'], ['Play','Play'], ['Pause','Pause'],
- ['AncToggle','Toggle noise cancellation'], ['AmbientToggle','Toggle ambient sound'], ['AmbientVolumeUp','Increase ambient volume'], ['AmbientVolumeDown','Decrease ambient volume'], ['SwitchAncSensitivity','Switch ANC sensitivity'], ['SwitchAncOne','Switch noise control mode'], ['EqualizerToggle','Toggle equalizer'], ['EqualizerNextPreset','Next equalizer preset'], ['LockTouchpadToggle','Toggle touchpad lock'], ['StartStopFind','Toggle find earbuds'], ['StartFind','Start finding earbuds'], ['StopFind','Stop finding earbuds'], ['ToggleDoubleEdgeTouch','Toggle double-edge touch'], ['ToggleConversationDetect','Toggle conversation detection'], ['PairingMode','Enter pairing mode'], ['ToggleManagerVisibility','Show / hide manager'], ['ShowBatteryPopup','Show battery popup']
-];
-const mods = [['Win','#','metaKey'],['Ctrl','^','ctrlKey'],['Alt','!','altKey'],['Shift','+','shiftKey']];
-const keys = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', ...'0123456789', ...Array.from({length:24},(_,i)=>'F'+(i+1)), 'Esc','Space','Tab','Enter','Backspace','Delete','Insert','Home','End','PgUp','PgDn','Up','Down','Left','Right','Pause','ScrollLock','CapsLock','PrintScreen', ...Array.from({length:10},(_,i)=>'Numpad'+i), 'NumpadAdd','NumpadSub','NumpadMult','NumpadDiv','NumpadDot','NumpadEnter'];
-const $ = id => document.getElementById(id);
-const rows = []; let recording = null;
-function element(tag, text, cls) { const e=document.createElement(tag); if(text)e.textContent=text; if(cls)e.className=cls; return e; }
-function button(text, fn, cls) { const b=element('button',text,cls); b.type='button'; b.addEventListener('click',fn); return b; }
-function select(options,value) { const s=element('select'); for(const [v,l] of options) { const o=element('option',l); o.value=v;s.append(o); } s.value=value;return s; }
-function syntax(r) { return mods.filter((_,i)=>r.mods[i]).map(m=>m[1]).join('')+r.key.toLowerCase(); }
-function readable(r) { return [...mods.filter((_,i)=>r.mods[i]).map(m=>m[0]),r.key].join(' + '); }
-function stopRecording() { if(!recording)return; const r=recording; recording=null; r.capture.classList.remove('recording'); r.capture.textContent=readable(r); }
-function sync(r) { r.capture.textContent=readable(r); r.checks.forEach((c,i)=>c.checked=r.mods[i]);r.keySelect.value=r.key; update(); }
-function addRow(action='Connect', key='Esc', flags=[true,false,false,true]) {
- const r={action,key,mods:[...flags]}; const wrap=element('div',null,'assignment'); r.wrap=wrap;
- const a=element('label','Action','action'); const s=select(actions,action); a.append(s); s.addEventListener('change',()=>{r.action=s.value;update();});
- const k=element('div'); k.append(element('label','Shortcut')); const line=element('div',null,'shortcut');
- r.capture=button(readable(r),()=>{ if(recording===r){stopRecording();return;}stopRecording(); recording=r;r.capture.textContent='Press shortcut… (click to cancel)';r.capture.classList.add('recording'); }); r.capture.setAttribute('aria-label','Record keyboard shortcut'); line.append(r.capture); k.append(line);
- const remove=button('Remove',()=>{ if(recording===r)stopRecording();rows.splice(rows.indexOf(r),1);wrap.remove();update();},'remove');
- const editor=element('div',null,'editors'); editor.hidden=true; editor.style.display='none';
- const choose=button('Choose keys',()=>{stopRecording();editor.hidden=!editor.hidden;editor.style.display=editor.hidden?'none':'flex';});line.append(choose);
- r.checks=mods.map((m,i)=>{const label=element('label');const c=element('input');c.type='checkbox';c.checked=r.mods[i];c.addEventListener('change',()=>{r.mods[i]=c.checked;sync(r);});label.append(c,m[0]);editor.append(label);return c;});
- r.keySelect=select(keys.map(k=>[k,k]),key);r.keySelect.setAttribute('aria-label','Primary key');r.keySelect.addEventListener('change',()=>{r.key=r.keySelect.value;sync(r);});editor.append(r.keySelect);
- wrap.append(a,k,remove,editor);rows.push(r);$('assignments').append(wrap);update();
-}
-const codeMap={Escape:'Esc',Space:'Space',ArrowUp:'Up',ArrowDown:'Down',ArrowLeft:'Left',ArrowRight:'Right',PageUp:'PgUp',PageDown:'PgDn',NumpadSubtract:'NumpadSub',NumpadMultiply:'NumpadMult',NumpadDivide:'NumpadDiv',NumpadDecimal:'NumpadDot'};
-document.addEventListener('keydown',e=>{if(!recording)return;e.preventDefault();e.stopImmediatePropagation();if(e.repeat||['Control','Alt','Shift','Meta','AltGraph'].includes(e.key))return;let k=e.code.startsWith('Key')?e.code.slice(3):e.code.startsWith('Digit')?e.code.slice(5):codeMap[e.code]||e.code;if(!keys.includes(k)){recording.capture.textContent='Unsupported key; try another';return;}const r=recording;r.key=k;r.mods=mods.map(m=>e[m[2]]);stopRecording();sync(r);},true);
-window.addEventListener('blur',stopRecording);document.addEventListener('pointerdown',e=>{if(recording&&!recording.capture.contains(e.target))stopRecording();});
-function pathValue(){return $('exe').value.trim().replace(/^"(.*)"$/,'$1');}
-function ahkString(s){return '"'+s.replaceAll('`','``').replaceAll('"','`"')+'"';}
-function update(){const path=pathValue();const errors=[];const warnings=[];const seen=new Set();if(!/^(?:[A-Za-z]:\\|\\\\[^\\]+\\[^\\]+\\).+\.exe$/i.test(path)||/["\r\n]/.test(path))errors.push('Enter a full Windows path ending in .exe.');if(!rows.length)errors.push('Add at least one shortcut.');for(const r of rows){const h=syntax(r);if(seen.has(h))errors.push('Duplicate shortcut: '+readable(r));seen.add(h);if(!r.mods.some(Boolean))warnings.push(readable(r)+' has no modifier and may intercept ordinary typing.');} $('validation').textContent=[...errors,...warnings].join(' ');const valid=!errors.length;$('download').disabled=!valid;$('copy').disabled=!valid;$('output').value=valid?['#Requires AutoHotkey v2.0','#SingleInstance Force','','; Galaxy Buds Client hotkeys','BudsExe := '+ahkString(path),'','if !FileExist(BudsExe) {','    MsgBox("Galaxy Buds Client not found:`n" BudsExe)','    ExitApp()','}','','BudsAction(action) {','    global BudsExe','    try Run(Chr(34) BudsExe Chr(34) " action -e " action, , "Hide")','    catch Error as err','        MsgBox("Could not run Galaxy Buds Client:`n" err.Message)','}','','; Shortcut assignments',...rows.map(r=>syntax(r)+'::BudsAction("'+r.action+'")'),''].join('\r\n'):'';$('status').textContent='';}
-$('exe').addEventListener('input',update);$('add').addEventListener('click',()=>addRow('TogglePlayPause','P',[true,false,false,true]));
-$('download').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob(['\uFEFF',$('output').value],{type:'text/plain;charset=utf-8'}));const a=element('a');a.href=url;a.download='GalaxyBudsHotkeys.ahk';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('status').textContent='Script prepared for download.';});
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('output').value);$('status').textContent='Script copied.';}catch{$('output').focus();$('output').select();$('status').textContent='Press Ctrl+C to copy the selected script.';}});
-addRow();addRow('TogglePlayPause','P',[true,false,false,true]);
-</script></body></html>
+<body>
+  <main>
+    <header>
+      <h1>Galaxy Buds Hotkey Generator</h1>
+      <p>Create global keyboard shortcuts for <a href="https://github.com/timschneeb/GalaxyBudsClient">Galaxy Buds Client</a> (Galaxy Buds Manager) on Windows, without writing AutoHotkey code.</p>
+      <p class="muted">A workaround for <a href="https://github.com/timschneeb/GalaxyBudsClient/issues/523">hotkey registration issue #523</a>. No uploads, accounts or external scripts.</p>
+    </header>
+
+    <section>
+      <h2>1. Set up AutoHotkey and Galaxy Buds Client</h2>
+      <p>Install <a href="https://www.autohotkey.com/">AutoHotkey v2</a> and keep Galaxy Buds Client running in the system tray. Remove any matching built-in hotkeys if they are registered.</p>
+      <label for="exe">Path to Galaxy Buds Client executable</label>
+      <input id="exe" type="text" spellcheck="false" placeholder="C:\Program Files\Galaxy Buds Client\Galaxy Buds Client.exe">
+      <small>Use the actual full path to your installed or portable EXE. In Windows Explorer, Shift + right-click the EXE and choose “Copy as path”, then paste it here. The page cannot detect installed programs.</small>
+    </section>
+
+    <section>
+      <h2>2. Choose your shortcuts</h2>
+      <p>Choose an action, then click the shortcut button and press your desired key combination. Use “Choose keys” if your browser or Windows intercepts it. Punctuation labels assume a US keyboard layout; some special keys cannot be recorded by a browser.</p>
+      <div id="assignments"></div>
+      <p class="row" style="margin-top:14px">
+        <button id="add" type="button">+ Add shortcut</button>
+      </p>
+      <div id="validation" role="status" class="error"></div>
+    </section>
+
+    <section>
+      <h2>3. Save and run your script</h2>
+      <p>Download the generated <code>.ahk</code> file and double-click it. A tray icon indicates that AutoHotkey is running. To update your shortcuts, generate a new script and replace the old one.</p>
+      <div class="row">
+        <button class="primary" id="download" type="button">Download AHK script</button>
+        <button id="copy" type="button">Copy script</button>
+      </div>
+      <div id="status" role="status" class="muted"></div>
+      <label for="output">Script preview</label>
+      <textarea id="output" readonly spellcheck="false" rows="12"></textarea>
+      <details>
+        <summary>Start automatically with Windows</summary>
+        <p>Press Win + R, enter <code>shell:startup</code> and press Enter. Place a shortcut to your saved AHK script in that folder.</p>
+      </details>
+      <details>
+        <summary>Troubleshooting</summary>
+        <p>Check the executable path, keep Galaxy Buds Client running, and try another shortcut if Windows or another program reserves it. Some actions depend on your earbuds model. If the script runs but the action fails, test the CLI directly from Command Prompt using your executable path followed by <code>action -e Connect</code>.</p>
+      </details>
+    </section>
+
+    <footer>
+      Independent utility, not affiliated with Samsung or the Galaxy Buds Client project.
+      Action names: <a href="https://github.com/timschneeb/GalaxyBudsClient/blob/master/GalaxyBudsClient/Model/Events.cs">source code</a>.
+      Script syntax: <a href="https://www.autohotkey.com/docs/v2/Hotkeys.htm">AutoHotkey v2 documentation</a>.
+      Key names: <a href="https://www.autohotkey.com/docs/v2/KeyList.htm">AutoHotkey key list</a>.
+    </footer>
+  </main>
+  <script>
+  'use strict';
+
+  // CLI event identifiers and their user-facing descriptions.
+  const actions = [
+    ['Connect', 'Connect to device'],
+    ['TogglePlayPause', 'Play / pause'],
+    ['Play', 'Play'],
+    ['Pause', 'Pause'],
+    ['AncToggle', 'Toggle noise cancellation'],
+    ['AmbientToggle', 'Toggle ambient sound'],
+    ['AmbientVolumeUp', 'Increase ambient volume'],
+    ['AmbientVolumeDown', 'Decrease ambient volume'],
+    ['SwitchAncSensitivity', 'Switch ANC sensitivity'],
+    ['SwitchAncOne', 'Switch noise control mode'],
+    ['EqualizerToggle', 'Toggle equalizer'],
+    ['EqualizerNextPreset', 'Next equalizer preset'],
+    ['LockTouchpadToggle', 'Toggle touchpad lock'],
+    ['StartStopFind', 'Toggle find earbuds'],
+    ['StartFind', 'Start finding earbuds'],
+    ['StopFind', 'Stop finding earbuds'],
+    ['ToggleDoubleEdgeTouch', 'Toggle double-edge touch'],
+    ['ToggleConversationDetect', 'Toggle conversation detection'],
+    ['PairingMode', 'Enter pairing mode'],
+    ['ToggleManagerVisibility', 'Show / hide manager'],
+    ['ShowBatteryPopup', 'Show battery popup']
+  ];
+
+  // Keep this order consistent when displaying and generating modifiers.
+  const modifiers = [
+    ['Win',   '#', 'metaKey'],
+    ['Ctrl',  '^', 'ctrlKey'],
+    ['Alt',   '!', 'altKey'],
+    ['Shift', '+', 'shiftKey']
+  ];
+
+  // Each entry contains the AHK key name, display label, and KeyboardEvent.code.
+  // Grouping keeps the manual selector easy to scan. OEM virtual keys avoid
+  // punctuation that could otherwise be interpreted as AHK syntax.
+  const keyGroups = [
+    ['Letters', Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ', letter =>
+      [letter, letter, 'Key' + letter]
+    )],
+    ['Numbers', Array.from('0123456789', digit =>
+      [digit, digit, 'Digit' + digit]
+    )],
+    ['Function keys', Array.from({ length: 24 }, (_, index) => {
+      const name = 'F' + (index + 1);
+      return [name, name, name];
+    })],
+    ['Editing and navigation', [
+      ['Esc',       'Esc',       'Escape'],
+      ['Space',     'Space',     'Space'],
+      ['Tab',       'Tab',       'Tab'],
+      ['Enter',     'Enter',     'Enter'],
+      ['Backspace', 'Backspace', 'Backspace'],
+      ['Delete',    'Delete',    'Delete'],
+      ['Insert',    'Insert',    'Insert'],
+      ['Home',      'Home',      'Home'],
+      ['End',       'End',       'End'],
+      ['PgUp',      'Page Up',   'PageUp'],
+      ['PgDn',      'Page Down', 'PageDown'],
+      ['Up',        'Up',        'ArrowUp'],
+      ['Down',      'Down',      'ArrowDown'],
+      ['Left',      'Left',      'ArrowLeft'],
+      ['Right',     'Right',     'ArrowRight']
+    ]],
+    ['Punctuation (US layout)', [
+      ['vkC0', 'Grave accent / tilde',   'Backquote'],
+      ['vkBD', 'Minus / underscore',     'Minus'],
+      ['vkBB', 'Equals / plus',          'Equal'],
+      ['vkDB', 'Left bracket',           'BracketLeft'],
+      ['vkDD', 'Right bracket',          'BracketRight'],
+      ['vkDC', 'Backslash / pipe',       'Backslash'],
+      ['vkBA', 'Semicolon / colon',      'Semicolon'],
+      ['vkDE', 'Apostrophe / quotation', 'Quote'],
+      ['vkBC', 'Comma / less than',      'Comma'],
+      ['vkBE', 'Period / greater than',  'Period'],
+      ['vkBF', 'Slash / question mark',  'Slash'],
+      ['vkE2', 'Extra ISO keyboard key', 'IntlBackslash']
+    ]],
+    ['System keys', [
+      ['Pause',       'Pause',        'Pause'],
+      ['ScrollLock',  'Scroll Lock',  'ScrollLock'],
+      ['CapsLock',    'Caps Lock',    'CapsLock'],
+      ['NumLock',     'Num Lock',     'NumLock'],
+      ['PrintScreen', 'Print Screen', 'PrintScreen'],
+      ['AppsKey',     'Context menu', 'ContextMenu'],
+      ['Sleep',       'Sleep',        'Sleep']
+    ]],
+    ['Numeric keypad', [
+      ...Array.from({ length: 10 }, (_, index) => {
+        const name = 'Numpad' + index;
+        return [name, 'Numpad ' + index, name];
+      }),
+      ['NumpadAdd',   'Numpad +',      'NumpadAdd'],
+      ['NumpadSub',   'Numpad -',      'NumpadSubtract'],
+      ['NumpadMult',  'Numpad *',      'NumpadMultiply'],
+      ['NumpadDiv',   'Numpad /',      'NumpadDivide'],
+      ['NumpadDot',   'Numpad decimal','NumpadDecimal'],
+      ['NumpadEnter', 'Numpad Enter',  'NumpadEnter']
+    ]],
+    ['Media and volume', [
+      ['Volume_Mute',      'Volume mute', 'AudioVolumeMute'],
+      ['Volume_Down',      'Volume down', 'AudioVolumeDown'],
+      ['Volume_Up',        'Volume up',   'AudioVolumeUp'],
+      ['Media_Play_Pause', 'Play/pause',  'MediaPlayPause'],
+      ['Media_Stop',       'Media stop',  'MediaStop'],
+      ['Media_Next',       'Next track',  'MediaTrackNext'],
+      ['Media_Prev',       'Prev track',  'MediaTrackPrevious']
+    ]],
+    ['Browser and application keys', [
+      ['Browser_Back',      'Browser back',     'BrowserBack'],
+      ['Browser_Forward',   'Browser forward',  'BrowserForward'],
+      ['Browser_Refresh',   'Browser refresh',  'BrowserRefresh'],
+      ['Browser_Stop',      'Browser stop',     'BrowserStop'],
+      ['Browser_Search',    'Browser search',   'BrowserSearch'],
+      ['Browser_Favorites', 'Browser favorites','BrowserFavorites'],
+      ['Browser_Home',      'Browser home',     'BrowserHome'],
+      ['Launch_Mail',       'Launch mail',      'LaunchMail'],
+      ['Launch_Media',      'Launch media',     'MediaSelect'],
+      ['Launch_App1',       'Launch app 1',     'LaunchApp1'],
+      ['Launch_App2',       'Launch app 2',     'LaunchApp2']
+    ]]
+  ];
+
+  // Both keyboard recording and the manual selector use the same definitions.
+  const keys = keyGroups.flatMap(([, entries]) => entries);
+  const keyLabels = new Map(keys.map(([name, label]) => [name, label]));
+  const browserCodeToKey = new Map(keys.map(([name, , code]) => [code, name]));
+
+  const getElement = id => document.getElementById(id);
+  const assignments = [];
+  let recordingAssignment = null;
+
+  // Small DOM helpers keep the dynamically generated controls readable.
+  function createElement(tagName, text, className) {
+    const element = document.createElement(tagName);
+
+    if (text) element.textContent = text;
+    if (className) element.className = className;
+
+    return element;
+  }
+
+  function createButton(text, onClick, className) {
+    const button = createElement('button', text, className);
+    button.type = 'button';
+    button.addEventListener('click', onClick);
+    return button;
+  }
+
+  function appendOptions(parent, options) {
+    for (const [value, label] of options) {
+      const option = createElement('option', label);
+      option.value = value;
+      parent.append(option);
+    }
+  }
+
+  function createActionSelect(selectedAction) {
+    const select = createElement('select');
+    appendOptions(select, actions);
+    select.value = selectedAction;
+    return select;
+  }
+
+  function createKeySelect(selectedKey) {
+    const select = createElement('select');
+
+    for (const [groupName, entries] of keyGroups) {
+      const group = createElement('optgroup');
+      group.label = groupName;
+      appendOptions(group, entries);
+      select.append(group);
+    }
+
+    select.value = selectedKey;
+    select.setAttribute('aria-label', 'Primary key');
+    return select;
+  }
+
+  // AHK uses modifier symbols followed by the primary key name.
+  function hotkeySyntax(assignment) {
+    const prefix = modifiers
+      .filter((_, index) => assignment.modifierFlags[index])
+      .map(([, symbol]) => symbol)
+      .join('');
+
+    return prefix + assignment.key.toLowerCase();
+  }
+
+  function readableHotkey(assignment) {
+    const modifierNames = modifiers
+      .filter((_, index) => assignment.modifierFlags[index])
+      .map(([name]) => name);
+
+    return [...modifierNames, keyLabels.get(assignment.key)].join(' + ');
+  }
+
+  // Only one assignment may be recording at a time.
+  function stopRecording() {
+    if (!recordingAssignment) return;
+
+    const assignment = recordingAssignment;
+    recordingAssignment = null;
+    assignment.recordButton.classList.remove('recording');
+    assignment.recordButton.textContent = readableHotkey(assignment);
+  }
+
+  // Synchronize both ways of editing a shortcut with the underlying model.
+  function syncAssignment(assignment) {
+    assignment.recordButton.textContent = readableHotkey(assignment);
+    assignment.modifierCheckboxes.forEach((checkbox, index) => {
+      checkbox.checked = assignment.modifierFlags[index];
+    });
+    assignment.keySelect.value = assignment.key;
+    updateScript();
+  }
+
+  function addAssignment(
+    action = 'Connect',
+    key = 'Esc',
+    modifierFlags = [true, false, false, true]
+  ) {
+    const assignment = {
+      action,
+      key,
+      modifierFlags: [...modifierFlags]
+    };
+
+    const assignmentRow = createElement('div', null, 'assignment');
+
+    // Action selector.
+    const actionLabel = createElement('label', 'Action', 'action');
+    const actionSelect = createActionSelect(action);
+    actionLabel.append(actionSelect);
+    actionSelect.addEventListener('change', () => {
+      assignment.action = actionSelect.value;
+      updateScript();
+    });
+
+    // Shortcut recording controls.
+    const shortcutField = createElement('div');
+    shortcutField.append(createElement('label', 'Shortcut'));
+    const shortcutControls = createElement('div', null, 'shortcut');
+
+    assignment.recordButton = createButton(readableHotkey(assignment), () => {
+      if (recordingAssignment === assignment) {
+        stopRecording();
+        return;
+      }
+
+      stopRecording();
+      recordingAssignment = assignment;
+      assignment.recordButton.textContent = 'Press shortcut… (click to cancel)';
+      assignment.recordButton.classList.add('recording');
+    });
+
+    assignment.recordButton.setAttribute('aria-label', 'Record keyboard shortcut');
+    shortcutControls.append(assignment.recordButton);
+    shortcutField.append(shortcutControls);
+
+    const removeButton = createButton('Remove', () => {
+      if (recordingAssignment === assignment) stopRecording();
+
+      assignments.splice(assignments.indexOf(assignment), 1);
+      assignmentRow.remove();
+      updateScript();
+    }, 'remove');
+
+    // Manual controls are useful for shortcuts intercepted by Windows or the browser.
+    const editor = createElement('div', null, 'editors');
+    editor.hidden = true;
+    editor.style.display = 'none';
+
+    const chooseKeysButton = createButton('Choose keys', () => {
+      stopRecording();
+      editor.hidden = !editor.hidden;
+      editor.style.display = editor.hidden ? 'none' : 'flex';
+    });
+    shortcutControls.append(chooseKeysButton);
+
+    assignment.modifierCheckboxes = modifiers.map(([name], index) => {
+      const label = createElement('label');
+      const checkbox = createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = assignment.modifierFlags[index];
+
+      checkbox.addEventListener('change', () => {
+        assignment.modifierFlags[index] = checkbox.checked;
+        syncAssignment(assignment);
+      });
+
+      label.append(checkbox, name);
+      editor.append(label);
+      return checkbox;
+    });
+
+    assignment.keySelect = createKeySelect(key);
+    assignment.keySelect.addEventListener('change', () => {
+      assignment.key = assignment.keySelect.value;
+      syncAssignment(assignment);
+    });
+    editor.append(assignment.keySelect);
+
+    assignmentRow.append(actionLabel, shortcutField, removeButton, editor);
+    assignments.push(assignment);
+    getElement('assignments').append(assignmentRow);
+    updateScript();
+  }
+
+  // Record the first non-modifier key and snapshot its modifier state.
+  // KeyboardEvent.code describes a physical key position, not a typed character.
+  document.addEventListener('keydown', event => {
+    if (!recordingAssignment) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    const modifierKeys = ['Control', 'Alt', 'Shift', 'Meta', 'AltGraph'];
+    if (event.repeat || modifierKeys.includes(event.key)) return;
+
+    const key = browserCodeToKey.get(event.code);
+
+    if (!key) {
+      recordingAssignment.recordButton.textContent = 'Unsupported key; try another';
+      return;
+    }
+
+    const assignment = recordingAssignment;
+    assignment.key = key;
+    assignment.modifierFlags = modifiers.map(([, , eventProperty]) =>
+      Boolean(event[eventProperty])
+    );
+
+    stopRecording();
+    syncAssignment(assignment);
+  }, true);
+
+  // Cancel recording when the user leaves the recording control.
+  window.addEventListener('blur', stopRecording);
+  document.addEventListener('pointerdown', event => {
+    if (recordingAssignment &&
+        !recordingAssignment.recordButton.contains(event.target)) {
+      stopRecording();
+    }
+  });
+
+  // Windows Explorer's "Copy as path" may surround the path with quotes.
+  function executablePath() {
+    return getElement('exe').value.trim().replace(/^"(.*)"$/, '$1');
+  }
+
+  // Escape the AHK string delimiter and AHK's backtick escape character.
+  function ahkString(value) {
+    const escapeCharacter = String.fromCharCode(96);
+    return '"' + value
+      .replaceAll(escapeCharacter, escapeCharacter + escapeCharacter)
+      .replaceAll('"', escapeCharacter + '"') + '"';
+  }
+
+  // Validation is separate from script rendering so the rules are easy to review.
+  function validateAssignments(path) {
+    const errors = [];
+    const warnings = [];
+    const seenHotkeys = new Set();
+
+    if (!/^(?:[A-Za-z]:\\|\\\\[^\\]+\\[^\\]+\\).+\.exe$/i.test(path) ||
+        /["\r\n]/.test(path)) {
+      errors.push('Enter a full Windows path ending in .exe.');
+    }
+
+    if (!assignments.length) {
+      errors.push('Add at least one shortcut.');
+    }
+
+    for (const assignment of assignments) {
+      const hotkey = hotkeySyntax(assignment);
+
+      if (seenHotkeys.has(hotkey)) {
+        errors.push('Duplicate shortcut: ' + readableHotkey(assignment));
+      }
+      seenHotkeys.add(hotkey);
+
+      if (!assignment.modifierFlags.some(Boolean)) {
+        warnings.push(readableHotkey(assignment) +
+          ' has no modifier and may intercept ordinary input.');
+      }
+    }
+
+    return { errors, warnings };
+  }
+
+  // Build an AHK v2 script using CRLF line endings for Windows.
+  // All event names come from the fixed CLI action list above.
+  function generateScript(path) {
+    return [
+      '#Requires AutoHotkey v2.0',
+      '#SingleInstance Force',
+      '',
+      '; Galaxy Buds Client hotkeys',
+      'BudsExe := ' + ahkString(path),
+      '',
+      'if !FileExist(BudsExe) {',
+      '    MsgBox("Galaxy Buds Client not found:`n" BudsExe)',
+      '    ExitApp()',
+      '}',
+      '',
+      'BudsAction(action) {',
+      '    global BudsExe',
+      '    try Run(Chr(34) BudsExe Chr(34) " action -e " action, , "Hide")',
+      '    catch Error as err',
+      '        MsgBox("Could not run Galaxy Buds Client:`n" err.Message)',
+      '}',
+      '',
+      '; Shortcut assignments',
+      ...assignments.map(assignment =>
+        hotkeySyntax(assignment) + '::BudsAction("' + assignment.action + '")'
+      ),
+      ''
+    ].join('\r\n');
+  }
+
+  // Refresh the preview and disable export if the configuration is invalid.
+  function updateScript() {
+    const path = executablePath();
+    const { errors, warnings } = validateAssignments(path);
+    const isValid = errors.length === 0;
+
+    getElement('validation').textContent = [...errors, ...warnings].join(' ');
+    getElement('download').disabled = !isValid;
+    getElement('copy').disabled = !isValid;
+    getElement('output').value = isValid ? generateScript(path) : '';
+    getElement('status').textContent = '';
+  }
+
+  getElement('exe').addEventListener('input', updateScript);
+  getElement('add').addEventListener('click', () => {
+    addAssignment('TogglePlayPause', 'P', [true, false, false, true]);
+  });
+
+  // Download a UTF-8 script with a BOM for compatibility with Windows tools.
+  getElement('download').addEventListener('click', () => {
+    const script = getElement('output').value;
+    const blob = new Blob(['\uFEFF', script], {
+      type: 'text/plain;charset=utf-8'
+    });
+    const downloadUrl = URL.createObjectURL(blob);
+    const link = createElement('a');
+
+    link.href = downloadUrl;
+    link.download = 'GalaxyBudsHotkeys.ahk';
+    document.body.append(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+    getElement('status').textContent = 'Script prepared for download.';
+  });
+
+  // Clipboard access may be unavailable when the page is opened locally.
+  getElement('copy').addEventListener('click', async () => {
+    const output = getElement('output');
+
+    try {
+      await navigator.clipboard.writeText(output.value);
+      getElement('status').textContent = 'Script copied.';
+    } catch {
+      output.focus();
+      output.select();
+      getElement('status').textContent = 'Press Ctrl+C to copy the selected script.';
+    }
+  });
+
+  // Start with two example assignments.
+  addAssignment();
+  addAssignment('TogglePlayPause', 'P', [true, false, false, true]);
+  </script>
+</body>
+</html>
