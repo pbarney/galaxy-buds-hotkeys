@@ -7,11 +7,15 @@
   <style>
     :root {
       color-scheme: light dark;
-      --accent: #2368b5;
+      --bg: light-dark(#f3f6fa, #15191f);
+      --main-bg: light-dark(#fdfeff, #25292f);
+      --accent: light-dark(#2368b5, #76b6ff);
       --border: light-dark(#ccd4df, #414b59);
       --panel: light-dark(#fff, #20252d);
-      --bg: light-dark(#f3f6fa, #15191f);
       --muted: light-dark(#536174, #aab6c7);
+      --shortcut-group-color: light-dark(var(--accent), #aad5ff);
+      --shortcut-button-color: light-dark(#0a4176, #aad5ff);
+      --remove-button-color: light-dark(darkred, #a5367b);
     }
 
     * {
@@ -26,27 +30,62 @@
 
     main {
       max-width: 900px;
-      margin: auto;
-      padding: 32px 20px;
+      margin: 2em auto;
+      padding: 2em;
+      background-color: var(--main-bg);
+      border-radius: 1rem;
     }
 
     h1 {
-      font-size: clamp(1.65rem, 4vw, 2.3rem);
+      font-size: clamp(1.35rem, 4vw, 2rem);
+      color: var(--accent);
       line-height: 1.15;
-      margin: 0 0 12px;
+      margin-block: 0 .75em;
     }
 
     h2 {
       font-size: 1.15rem;
-      margin: 0 0 12px;
+      color: var(--accent);
+      margin: 0 0 .75em;
+      position: relative;
+      
+      &:has(span) {
+        padding-left: .25em;
+      }
+
+      span {
+        position: absolute;
+        font-size: 1.5rem;
+        left: -2.5rem;
+        top: -.2em;
+        border: 2px solid var(--border);
+        height: 1lh;
+        width: 1lh;
+        text-align: center;
+        border-radius: 999px;
+        padding: 0;
+        margin: 0;
+        text-box: text;
+        background-color: var(--main-bg);
+        margin-right: 0em;
+      }
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin-block-end: .5em;
     }
 
     p {
-      margin: 0 0 12px;
+      margin: 0 0 .75em;
     }
 
     a {
       color: light-dark(#185ca6, #8dbfff);
+    }
+
+    code {
+      color: #23516b;
     }
 
     .muted, small {
@@ -56,9 +95,9 @@
     section {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      margin: 18px 0;
+      border-radius: .75em;
+      padding: 1.25em;
+      margin-block: 1.125em;
     }
 
     label {
@@ -68,11 +107,12 @@
 
     input, select, button, textarea {
       font: inherit;
+      line-height: initial;
       color: inherit;
       border: 1px solid var(--border);
-      border-radius: 7px;
+      border-radius: 0.4375em;
       background: var(--panel);
-      padding: 8px 11px;
+      padding: .5em .75em;
     }
 
     input[type=text], textarea, select {
@@ -102,69 +142,87 @@
 
     :focus-visible {
       outline: 3px solid #5598e5;
-      outline-offset: 2px;
     }
 
     .row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: .5em;
       align-items: center;
     }
 
     .assignment {
       display: grid;
-      grid-template-columns: minmax(220px, 1fr) minmax(220px, 1fr) auto;
-      gap: 10px;
+      grid-template-columns: minmax(12.5em, 1fr) minmax(15em, 2fr) auto;
+      gap: .625em;
       align-items: end;
       border-bottom: 1px solid var(--border);
-      padding: 12px 0;
-    }
+      padding: .75em 0;
 
-    .assignment:first-child {
-      padding-top: 0;
-    }
+      &:first-child {
+        padding-top: 0;
+      }
 
-    .assignment label {
-      font-size: .85rem;
-    }
+      label {
+        font-size: .85rem;
+      }
 
-    .shortcut {
-      display: flex;
-      gap: 6px;
-    }
+      .shortcut-controls {
+        color: var(--shortcut-group-color);
 
-    .shortcut button {
-      flex: 1;
-      text-align: left;
-      min-width: 0;
-    }
+        .shortcut {
+          display: flex;
+          align-items: baseline;
+          gap: 0.625em;
 
-    .recording {
-      outline: 2px solid #5598e5;
-    }
+          button {
+            text-align: left;
+            min-width: 0;
+            border-color: var(--shortcut-group-color);
+            color: var(--shortcut-button-color);
 
-    .remove {
-      align-self: end;
-    }
+            &.record-button {
+              flex: 3;
 
-    .editors {
-      grid-column: 1/-1;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+              &.recording {
+                outline: 2px solid #5598e5;
+                color: maroon;
+              }
+            }
+          }
+        }
+      }
 
-    .editors label {
-      display: flex;
-      gap: 4px;
-      align-items: center;
-    }
+      .remove {
+        align-self: end;
+        color: var(--remove-button-color);
+        border-color: var(--remove-button-color);
+        
+        &:hover, &:focus-visible {
+          background-color: var(--remove-button-color);
+          color: white;
+          border-color: white;
+        }
+      }
 
-    .editors select {
-      width: auto;
-      flex: 1;
+      .editors {
+        grid-column: 1/-1;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+
+        label {
+          display: flex;
+          gap: 4px;
+          align-items: center;
+        }
+
+        select {
+          width: auto;
+          flex: 1;
+        }
+      }
     }
 
     textarea {
@@ -172,6 +230,7 @@
       resize: vertical;
       min-height: 230px;
       white-space: pre;
+      color: var(--accent);
     }
 
     .error {
@@ -180,56 +239,79 @@
 
     #status {
       min-height: 1.5em;
-      margin-top: 8px;
-    }
-
-    details {
-      margin-top: 12px;
-    }
-
-    summary {
-      cursor: pointer;
+      margin-block: .5em;
     }
 
     footer {
       font-size: .85rem;
       color: var(--muted);
+      margin-left: 1em;
     }
 
     @media (max-width: 650px) {
       .assignment {
         grid-template-columns: 1fr auto;
-      }
 
-      .assignment .action {
-        grid-column: 1/-1;
+        .action {
+          grid-column: 1/-1;
+        }
       }
 
       section {
         padding: 15px;
       }
     }
+
+kbd {
+  display: inline-block;
+  box-sizing: border-box;
+
+  margin-block: .0625em .1875em;
+  margin-inline: .15em;
+  padding-block: .12em .16em;
+  padding-inline: .42em;
+  min-inline-size: 1.5em;
+  min-block-size: 1.55em;
+
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif;;
+  font-size: .9em;
+  font-weight: 500;
+  line-height: 1.1;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+
+  color: #222325;
+  background-color: #f7f7f7;
+
+  border: 1px solid #a0a0a0;
+  border-inline-end: 2px solid #707070;
+  border-block-end: 2px solid #707070;
+  border-radius: .25em;
+
+  transform: translate(0, 0);
+}
   </style>
 </head>
 <body>
   <main>
     <header>
-      <h1>Galaxy Buds Hotkey Generator</h1>
-      <p>Create global keyboard shortcuts for <a href="https://github.com/timschneeb/GalaxyBudsClient">Galaxy Buds Client</a> (Galaxy Buds Manager) on Windows, without writing AutoHotkey code.</p>
-      <p class="muted">A workaround for <a href="https://github.com/timschneeb/GalaxyBudsClient/issues/523">hotkey registration issue #523</a>. No uploads, accounts or external scripts.</p>
+      <h1>AutoHotkey Script Generator for Galaxy Buds Client</h1>
+      <p>The current version of <a href="https://github.com/timschneeb/GalaxyBudsClient">Galaxy Buds Client</a> doesn't seem to reliably set hotkeys to control the app. This page allows you to create an AutoHotkey script to use your own global keyboard shortcuts for the Galaxy Buds Manager on Windows.</p>
+      <p>This is a workaround for <a href="https://github.com/timschneeb/GalaxyBudsClient/issues/523">hotkey registration issue #523</a>.</p>
     </header>
 
     <section>
-      <h2>1. Set up AutoHotkey and Galaxy Buds Client</h2>
+      <h2><span>1</span> Set up AutoHotkey and Galaxy Buds Client</h2>
       <p>Install <a href="https://www.autohotkey.com/">AutoHotkey v2</a> and keep Galaxy Buds Client running in the system tray. Remove any matching built-in hotkeys if they are registered.</p>
       <label for="exe">Path to Galaxy Buds Client executable</label>
       <input id="exe" type="text" spellcheck="false" placeholder="C:\Program Files\Galaxy Buds Client\Galaxy Buds Client.exe">
-      <small>Use the actual full path to your installed or portable EXE. In Windows Explorer, Shift + right-click the EXE and choose “Copy as path”, then paste it here. The page cannot detect installed programs.</small>
+      <small>Use the actual full path to the EXE. In Windows Explorer, <kbd>Shift</kbd>+<kbd>right-click</kbd> the EXE and choose “Copy as path”, then paste it here.</small>
     </section>
 
     <section>
-      <h2>2. Choose your shortcuts</h2>
-      <p>Choose an action, then click the shortcut button and press your desired key combination. Use “Choose keys” if your browser or Windows intercepts it. Punctuation labels assume a US keyboard layout; some special keys cannot be recorded by a browser.</p>
+      <h2><span>2</span>  Choose your shortcuts</h2>
+      <p>Choose an action, then click the shortcut button and press your desired key combination. Use “Choose keys” if your browser or Windows intercepts it. This was a quick-and-dirty script, so it assumes a US keyboard layout; some special keys can't be recorded by a browser.</p>
       <div id="assignments"></div>
       <p class="row" style="margin-top:14px">
         <button id="add" type="button">+ Add shortcut</button>
@@ -238,8 +320,8 @@
     </section>
 
     <section>
-      <h2>3. Save and run your script</h2>
-      <p>Download the generated <code>.ahk</code> file and double-click it. A tray icon indicates that AutoHotkey is running. To update your shortcuts, generate a new script and replace the old one.</p>
+      <h2><span>3</span>  Save and run your script</h2>
+      <p>Download the generated <code>.ahk</code> file and double-click it. If you see a green "H" tray icon, then AutoHotkey is running. If you want to update your shortcuts, generate a new script and replace the old one.</p>
       <div class="row">
         <button class="primary" id="download" type="button">Download AHK script</button>
         <button id="copy" type="button">Copy script</button>
@@ -247,27 +329,25 @@
       <div id="status" role="status" class="muted"></div>
       <label for="output">Script preview</label>
       <textarea id="output" readonly spellcheck="false" rows="12"></textarea>
-      <details>
-        <summary>Start automatically with Windows</summary>
-        <p>Press Win + R, enter <code>shell:startup</code> and press Enter. Place a shortcut to your saved AHK script in that folder.</p>
-      </details>
-      <details>
-        <summary>Troubleshooting</summary>
-        <p>Check the executable path, keep Galaxy Buds Client running, and try another shortcut if Windows or another program reserves it. Some actions depend on your earbuds model. If the script runs but the action fails, test the CLI directly from Command Prompt using your executable path followed by <code>action -e Connect</code>.</p>
-      </details>
+
+      <h3>Start automatically with Windows</h3>
+      <p>Press <kbd>Win</kbd>+<kbd>R</kbd>, enter <code>shell:startup</code> and press Enter. Put a shortcut to your saved AHK script in that folder.</p>
+      <h3>Troubleshooting</h3>
+      <p>Check the executable path, keep Galaxy Buds Client running, and try another shortcut if Windows or another program reserves it. Some actions depend on your earbuds model. If the script runs but the action fails, test the CLI directly from Command Prompt using your executable path followed by <code>action -e Connect</code>.</p>
     </section>
 
     <footer>
-      Independent utility, not affiliated with Samsung or the Galaxy Buds Client project.
-      Action names: <a href="https://github.com/timschneeb/GalaxyBudsClient/blob/master/GalaxyBudsClient/Model/Events.cs">source code</a>.
-      Script syntax: <a href="https://www.autohotkey.com/docs/v2/Hotkeys.htm">AutoHotkey v2 documentation</a>.
-      Key names: <a href="https://www.autohotkey.com/docs/v2/KeyList.htm">AutoHotkey key list</a>.
+      Ths is an independent utility, not affiliated with Samsung or the Galaxy Buds Client project.<br>
+      Action names come from the GalaxyBudsClient source code file <a href="https://github.com/timschneeb/GalaxyBudsClient/blob/master/GalaxyBudsClient/Model/Events.cs">Events.cs</a>.<br>
+      AHK Script syntax can be found at <a href="https://www.autohotkey.com/docs/v2/Hotkeys.htm">AutoHotkey v2 documentation</a>.<br>
+      AHK Key names can be found at <a href="https://www.autohotkey.com/docs/v2/KeyList.htm">AutoHotkey key list</a>.<br>
     </footer>
   </main>
   <script>
   'use strict';
 
-  // CLI event identifiers and their user-facing descriptions.
+  // CLI event identifiers and their user-facing descriptions
+  // from https://github.com/timschneeb/GalaxyBudsClient/blob/master/GalaxyBudsClient/Model/Events.cs
   const actions = [
     ['Connect', 'Connect to device'],
     ['TogglePlayPause', 'Play / pause'],
@@ -292,7 +372,7 @@
     ['ShowBatteryPopup', 'Show battery popup']
   ];
 
-  // Keep this order consistent when displaying and generating modifiers.
+  // key modifiers
   const modifiers = [
     ['Win',   '#', 'metaKey'],
     ['Ctrl',  '^', 'ctrlKey'],
@@ -300,20 +380,24 @@
     ['Shift', '+', 'shiftKey']
   ];
 
-  // Each entry contains the AHK key name, display label, and KeyboardEvent.code.
-  // Grouping keeps the manual selector easy to scan. OEM virtual keys avoid
-  // punctuation that could otherwise be interpreted as AHK syntax.
+  // each entry contains the AHK key name, display label and KeyboardEvent.code
   const keyGroups = [
-    ['Letters', Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ', letter =>
-      [letter, letter, 'Key' + letter]
-    )],
-    ['Numbers', Array.from('0123456789', digit =>
-      [digit, digit, 'Digit' + digit]
-    )],
-    ['Function keys', Array.from({ length: 24 }, (_, index) => {
-      const name = 'F' + (index + 1);
-      return [name, name, name];
-    })],
+    ['Letters', 
+      Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ', letter =>
+        [letter, letter, 'Key' + letter]
+      )
+    ],
+    ['Numbers',
+      Array.from('0123456789', digit =>
+        [digit, digit, 'Digit' + digit]
+      )
+    ],
+    ['Function keys',
+      Array.from({ length: 24 }, (_, index) => {
+        const name = 'F' + (index + 1);
+        return [name, name, name];
+      })
+    ],
     ['Editing and navigation', [
       ['Esc',       'Esc',       'Escape'],
       ['Space',     'Space',     'Space'],
@@ -332,17 +416,18 @@
       ['Right',     'Right',     'ArrowRight']
     ]],
     ['Punctuation (US layout)', [
-      ['vkC0', 'Grave accent / tilde',   'Backquote'],
-      ['vkBD', 'Minus / underscore',     'Minus'],
-      ['vkBB', 'Equals / plus',          'Equal'],
-      ['vkDB', 'Left bracket',           'BracketLeft'],
-      ['vkDD', 'Right bracket',          'BracketRight'],
-      ['vkDC', 'Backslash / pipe',       'Backslash'],
-      ['vkBA', 'Semicolon / colon',      'Semicolon'],
-      ['vkDE', 'Apostrophe / quotation', 'Quote'],
-      ['vkBC', 'Comma / less than',      'Comma'],
-      ['vkBE', 'Period / greater than',  'Period'],
-      ['vkBF', 'Slash / question mark',  'Slash'],
+      // use OEM virtual key names so we avoid punctuation that would be interpreted as AHK syntax
+      ['vkC0', '` Grave accent / ~ tilde',   'Backquote'],
+      ['vkBD', '- Minus / _ underscore',     'Minus'],
+      ['vkBB', '= Equals / + plus',          'Equal'],
+      ['vkDB', '[ Left bracket',           'BracketLeft'],
+      ['vkDD', '] Right bracket',          'BracketRight'],
+      ['vkDC', '\ Backslash / | pipe',       'Backslash'],
+      ['vkBA', '; Semicolon / : colon',      'Semicolon'],
+      ['vkDE', '\' Apostrophe / " quotation', 'Quote'],
+      ['vkBC', ', Comma / < less than',      'Comma'],
+      ['vkBE', '. Period / > greater than',  'Period'],
+      ['vkBF', '/ Slash / ? question mark',  'Slash'],
       ['vkE2', 'Extra ISO keyboard key', 'IntlBackslash']
     ]],
     ['System keys', [
@@ -390,7 +475,7 @@
     ]]
   ];
 
-  // Both keyboard recording and the manual selector use the same definitions.
+  // both keyboard recording and the manual selector use the same key definitions
   const keys = keyGroups.flatMap(([, entries]) => entries);
   const keyLabels = new Map(keys.map(([name, label]) => [name, label]));
   const browserCodeToKey = new Map(keys.map(([name, , code]) => [code, name]));
@@ -399,7 +484,7 @@
   const assignments = [];
   let recordingAssignment = null;
 
-  // Small DOM helpers keep the dynamically generated controls readable.
+  // small DOM helpers to keep the dynamically generated controls readable
   function createElement(tagName, text, className) {
     const element = document.createElement(tagName);
 
@@ -446,7 +531,8 @@
     return select;
   }
 
-  // AHK uses modifier symbols followed by the primary key name.
+  // generate the AHK shortcut assignment
+  // AHK uses modifier symbols followed by the primary key name
   function hotkeySyntax(assignment) {
     const prefix = modifiers
       .filter((_, index) => assignment.modifierFlags[index])
@@ -464,7 +550,7 @@
     return [...modifierNames, keyLabels.get(assignment.key)].join(' + ');
   }
 
-  // Only one assignment may be recording at a time.
+  // only one assignment can be recording at a time
   function stopRecording() {
     if (!recordingAssignment) return;
 
@@ -474,7 +560,7 @@
     assignment.recordButton.textContent = readableHotkey(assignment);
   }
 
-  // Synchronize both ways of editing a shortcut with the underlying model.
+  // synchronize both ways of editing a shortcut with the underlying model
   function syncAssignment(assignment) {
     assignment.recordButton.textContent = readableHotkey(assignment);
     assignment.modifierCheckboxes.forEach((checkbox, index) => {
@@ -484,6 +570,7 @@
     updateScript();
   }
 
+  // modifierFlags[] are [Win, Ctrl, Alt, Shift]
   function addAssignment(
     action = 'Connect',
     key = 'Esc',
@@ -497,17 +584,24 @@
 
     const assignmentRow = createElement('div', null, 'assignment');
 
-    // Action selector.
-    const actionLabel = createElement('label', 'Action', 'action');
+    // action group
+    const actionGroup = createElement('div', null, 'action');
+    
+    // action label
+    const actionLabel = createElement('label', 'Action', null);
+    actionGroup.append(actionLabel);
+    
+    // action selector
     const actionSelect = createActionSelect(action);
-    actionLabel.append(actionSelect);
+    actionGroup.append(actionSelect);
     actionSelect.addEventListener('change', () => {
       assignment.action = actionSelect.value;
       updateScript();
     });
 
-    // Shortcut recording controls.
+    // shortcut recording controls
     const shortcutField = createElement('div');
+    shortcutField.classList.add('shortcut-controls');
     shortcutField.append(createElement('label', 'Shortcut'));
     const shortcutControls = createElement('div', null, 'shortcut');
 
@@ -523,8 +617,10 @@
       assignment.recordButton.classList.add('recording');
     });
 
+    assignment.recordButton.classList.add('record-button');
     assignment.recordButton.setAttribute('aria-label', 'Record keyboard shortcut');
     shortcutControls.append(assignment.recordButton);
+    shortcutControls.append("or");
     shortcutField.append(shortcutControls);
 
     const removeButton = createButton('Remove', () => {
@@ -535,7 +631,7 @@
       updateScript();
     }, 'remove');
 
-    // Manual controls are useful for shortcuts intercepted by Windows or the browser.
+    // manual controls for shortcuts that get intercepted by the browser or Windows
     const editor = createElement('div', null, 'editors');
     editor.hidden = true;
     editor.style.display = 'none';
@@ -570,14 +666,14 @@
     });
     editor.append(assignment.keySelect);
 
-    assignmentRow.append(actionLabel, shortcutField, removeButton, editor);
+    assignmentRow.append(actionGroup, shortcutField, removeButton, editor);
     assignments.push(assignment);
     getElement('assignments').append(assignmentRow);
     updateScript();
   }
 
-  // Record the first non-modifier key and snapshot its modifier state.
-  // KeyboardEvent.code describes a physical key position, not a typed character.
+  // record the first non-modifier key and snapshot its modifier state
+  // KeyboardEvent.code describes a physical key position, not a typed character
   document.addEventListener('keydown', event => {
     if (!recordingAssignment) return;
 
@@ -604,7 +700,7 @@
     syncAssignment(assignment);
   }, true);
 
-  // Cancel recording when the user leaves the recording control.
+  // cancel recording when the user leaves the recording control
   window.addEventListener('blur', stopRecording);
   document.addEventListener('pointerdown', event => {
     if (recordingAssignment &&
@@ -613,12 +709,12 @@
     }
   });
 
-  // Windows Explorer's "Copy as path" may surround the path with quotes.
+  // Windows Explorer's "Copy as path" might enclose the path in quotes
   function executablePath() {
     return getElement('exe').value.trim().replace(/^"(.*)"$/, '$1');
   }
 
-  // Escape the AHK string delimiter and AHK's backtick escape character.
+  // escape the AHK string delimiter and AHK's backtick escape character
   function ahkString(value) {
     const escapeCharacter = String.fromCharCode(96);
     return '"' + value
@@ -626,7 +722,7 @@
       .replaceAll('"', escapeCharacter + '"') + '"';
   }
 
-  // Validation is separate from script rendering so the rules are easy to review.
+  // we validate the key assignments separately from rendering the script so the rules are easy to review
   function validateAssignments(path) {
     const errors = [];
     const warnings = [];
@@ -634,7 +730,7 @@
 
     if (!/^(?:[A-Za-z]:\\|\\\\[^\\]+\\[^\\]+\\).+\.exe$/i.test(path) ||
         /["\r\n]/.test(path)) {
-      errors.push('Enter a full Windows path ending in .exe.');
+      errors.push('Enter a full Windows path ending in <code>.exe</code>.');
     }
 
     if (!assignments.length) {
@@ -658,8 +754,8 @@
     return { errors, warnings };
   }
 
-  // Build an AHK v2 script using CRLF line endings for Windows.
-  // All event names come from the fixed CLI action list above.
+  // generate the AHK v2 script (using CRLF line endings for Windows)
+  // all event names come from the CLI action list above
   function generateScript(path) {
     return [
       '#Requires AutoHotkey v2.0',
@@ -688,13 +784,13 @@
     ].join('\r\n');
   }
 
-  // Refresh the preview and disable export if the configuration is invalid.
+  // refresh the preview and disable export if the config is invalid
   function updateScript() {
     const path = executablePath();
     const { errors, warnings } = validateAssignments(path);
     const isValid = errors.length === 0;
 
-    getElement('validation').textContent = [...errors, ...warnings].join(' ');
+    getElement('validation').innerHTML = [...errors, ...warnings].join(' ');
     getElement('download').disabled = !isValid;
     getElement('copy').disabled = !isValid;
     getElement('output').value = isValid ? generateScript(path) : '';
@@ -706,7 +802,7 @@
     addAssignment('TogglePlayPause', 'P', [true, false, false, true]);
   });
 
-  // Download a UTF-8 script with a BOM for compatibility with Windows tools.
+  // download a UTF-8 script with a BOM for compatibility with Windows tools
   getElement('download').addEventListener('click', () => {
     const script = getElement('output').value;
     const blob = new Blob(['\uFEFF', script], {
@@ -725,7 +821,7 @@
     getElement('status').textContent = 'Script prepared for download.';
   });
 
-  // Clipboard access may be unavailable when the page is opened locally.
+  // clipboard access may be unavailable when the page is opened locally
   getElement('copy').addEventListener('click', async () => {
     const output = getElement('output');
 
@@ -739,7 +835,7 @@
     }
   });
 
-  // Start with two example assignments.
+  // start with two example assignments
   addAssignment();
   addAssignment('TogglePlayPause', 'P', [true, false, false, true]);
   </script>
